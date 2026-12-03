@@ -1,38 +1,50 @@
-@if (currentStep >= 1 && currentStep <= 3) {
-  <div class="hidden md:block absolute bottom-16 w-[420px] pointer-events-none select-none z-[1]" style="left: max(calc(50% + 423px), calc(100% - 315px))">
-    <div class="w-full watermark-logo" style="aspect-ratio: 1030/945"></div>
+@if (currentStep >= Step.LEGAL_REP && currentStep <= Step.DOCUMENTS) {
+  <div class="hidden md:block absolute top-[314px] w-[700px] h-[700px] pointer-events-none select-none z-[1]" style="left: max(calc(50% + 412px), calc(100% - 308px))">
+    <div class="w-full h-full watermark-icon"></div>
   </div>
 }
 
 <div class="relative z-[2] h-full">
 @switch (currentStep) {
-  @case (0) {
-    <app-formal-landing
-      (next)="goNext()">
-    </app-formal-landing>
+  @case (Step.REVIEW) {
+    <app-review-details
+      [representativeGroup]="reviewRepresentativeGroup"
+      [companyGroup]="reviewCompanyGroup"
+      [progress]="progress('review')"
+      [isLoading]="isLoadingDetails"
+      [loaded]="detailsLoaded"
+      [isSaving]="isSavingDetails"
+      [errorMessage]="reviewError"
+      (confirm)="confirmDetails()">
+    </app-review-details>
   }
-  @case (1) {
+  @case (Step.LEGAL_REP) {
     <app-legal-representative
       [formGroup]="legalRepGroup"
+      [progress]="progress('legalRepresentative')"
+      [isRegistrantControl]="legalRepIsRegistrant"
       (next)="goNext()"
       (back)="goBack()">
     </app-legal-representative>
   }
-  @case (2) {
+  @case (Step.ACCOUNT_ADMIN) {
     <app-lear
       [formGroup]="learGroup"
+      [progress]="progress('accountAdmin')"
+      [isRegistrantControl]="learIsRegistrant"
       (next)="goNext()"
       (back)="goBack()">
     </app-lear>
   }
-  @case (3) {
+  @case (Step.DOCUMENTS) {
     <app-contractual-documents
       [formGroup]="contractualGroup"
+      [progress]="progress('contractualDocuments')"
       (complete)="onComplete()"
       (back)="goBack()">
     </app-contractual-documents>
   }
-  @case (4) {
+  @case (Step.COMPLETED) {
     <app-formal-thank-you></app-formal-thank-you>
   }
 }

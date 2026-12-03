@@ -1,0 +1,95 @@
+<div class="max-w-[846px] mx-auto px-6 pb-28 min-[641px]:pb-[92px]">
+  <app-progress-bar
+    [currentStep]="progress.step"
+    [totalSteps]="progress.total"
+    [stepTitle]="progress.label">
+  </app-progress-bar>
+
+  <h1 class="mt-10 min-[641px]:mt-3 min-[846px]:mt-[clamp(12px,calc(14vh_-_114px),40px)] text-[40px] leading-[1.2] font-bold tracking-tight text-gray-900 mb-4">Scan this QR code to set up your DOME Wallet and add your credential.</h1>
+
+  <details class="group mb-8 min-[641px]:mb-4 min-[846px]:mb-[clamp(16px,calc(8vh_-_56px),32px)]">
+    <summary class="inline-flex items-center gap-1 text-base leading-7 font-semibold text-primary-100 hover:text-primary-50 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      What is the DOME Wallet?
+      <svg class="w-4 h-4 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </summary>
+    <p class="text-base leading-7 text-[#4C5A6B]">The DOME Wallet, aligned with the European Digital Identity (EUDI) Wallet framework, securely stores your digital credentials—verifiable proof of your identity and authority to act on behalf of your organisation. DOME uses these credentials to authenticate you and grant access to the Marketplace.</p>
+  </details>
+
+  <div class="grid grid-cols-1 gap-8 items-start min-[641px]:items-center min-[641px]:grid-cols-[1fr_auto] min-[641px]:gap-12">
+    <ol class="list-none m-0 p-0">
+      <li class="grid grid-cols-[40px_1fr] gap-4 py-5 min-[641px]:py-2 min-[846px]:py-[clamp(8px,calc(6vh_-_46px),20px)] border-t border-gray-200">
+        <span class="w-10 h-10 rounded-full bg-primary-100 text-white flex items-center justify-center text-base font-semibold" aria-hidden="true">1</span>
+        <div>
+          <p class="text-base leading-6 font-semibold text-gray-900 mt-2 mb-1">Scan</p>
+          <p class="text-base leading-7 text-[#4C5A6B]">Scan this code with your phone's camera.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[40px_1fr] gap-4 py-5 min-[641px]:py-2 min-[846px]:py-[clamp(8px,calc(6vh_-_46px),20px)] border-t border-gray-200">
+        <span class="w-10 h-10 rounded-full bg-primary-100 text-white flex items-center justify-center text-base font-semibold" aria-hidden="true">2</span>
+        <div>
+          <p class="text-base leading-6 font-semibold text-gray-900 mt-2 mb-1">Wallet opens</p>
+          <p class="text-base leading-7 text-[#4C5A6B]">The DOME Wallet opens on your phone.</p>
+          <p class="text-base leading-7 text-[#4C5A6B] mt-2">Click on "Sign in with my email" and follow the instructions on the wallet screens. At the end do not forget to set up a passkey for your device.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[40px_1fr] gap-4 py-5 min-[641px]:py-2 min-[846px]:py-[clamp(8px,calc(6vh_-_46px),20px)] border-y border-gray-200">
+        <span class="w-10 h-10 rounded-full bg-primary-100 text-white flex items-center justify-center text-base font-semibold" aria-hidden="true">3</span>
+        <div>
+          <p class="text-base leading-6 font-semibold text-gray-900 mt-2 mb-1">Accept</p>
+          <p class="text-base leading-7 text-[#4C5A6B]">Accept your credential, which is now stored in your DOME wallet.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="text-center order-first min-[641px]:order-none min-[641px]:pt-7">
+      <div class="inline-flex p-5 min-[641px]:p-4 bg-white border border-gray-200 rounded-lg">
+        @if (qr) {
+          <svg
+            class="block w-[220px] h-[220px] min-[641px]:w-[180px] min-[641px]:h-[180px]"
+            [attr.viewBox]="'0 0 ' + qr.size + ' ' + qr.size"
+            shape-rendering="crispEdges"
+            role="img"
+            aria-label="QR code for your DOME credential">
+            <path [attr.d]="qr.path" fill="#070F24"></path>
+          </svg>
+        } @else {
+          <div class="w-[220px] h-[220px] min-[641px]:w-[180px] min-[641px]:h-[180px]"></div>
+        }
+      </div>
+      <p class="mt-3 text-sm leading-4 tracking-[0.5px] text-[#4C5A6B]">Scan with your phone's camera</p>
+    </div>
+  </div>
+
+  <details class="group mt-10 min-[641px]:mt-4 min-[846px]:mt-[clamp(16px,calc(12vh_-_92px),40px)] p-4 min-[641px]:py-3 min-[846px]:py-[clamp(12px,calc(2vh_-_6px),16px)] bg-[#FFF8E1] border border-[#F5E0A3] rounded-lg text-center text-sm leading-5 text-[#4C5A6B]">
+    <summary class="inline-flex items-center gap-1 font-semibold text-primary-100 hover:text-primary-50 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      Having trouble?
+      <svg class="w-4 h-4 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </summary>
+    <p class="mt-1">Having trouble setting up your wallet or loading your credential? Follow our @if (walletSetupGuideUrl) {<a [href]="walletSetupGuideUrl" target="_blank" rel="noopener noreferrer" class="text-primary-100 underline hover:text-primary-50">step-by-step guide</a>} @else {step-by-step guide}.</p>
+    <p class="mt-1">Still having issues? Contact us at <a href="mailto:digitalidentitysupport@dome-marketplace.eu" class="text-primary-100 underline hover:text-primary-50 select-text">digitalidentitysupport&#64;dome-marketplace.eu</a></p>
+  </details>
+</div>
+
+<footer class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 px-6 min-[641px]:px-8 py-4 z-40">
+  <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+    <button
+      type="button"
+      class="text-sm font-medium text-primary-100 hover:underline cursor-pointer"
+      (click)="back.emit()">
+      Back
+    </button>
+    <div class="flex items-center gap-4">
+      <p class="hidden min-[641px]:block text-sm leading-4 tracking-[0.5px] text-gray-500 text-right">Wallet and credential ready?</p>
+      <button
+        type="button"
+        class="px-5 py-3 text-sm font-medium text-white rounded-md border border-transparent bg-primary-100 hover:bg-primary-50 transition-colors cursor-pointer"
+        (click)="next.emit()">
+        Continue
+      </button>
+    </div>
+  </div>
+</footer>

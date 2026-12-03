@@ -1,19 +1,19 @@
 <div class="max-w-[846px] mx-auto px-6 pb-24 overflow-y-auto h-full">
   <app-progress-bar
-    [currentStep]="2"
-    [totalSteps]="3"
-    stepTitle="Company representative">
+    [currentStep]="progress?.step ?? 2"
+    [totalSteps]="progress?.total ?? 3"
+    [stepTitle]="progress?.label ?? heading">
   </app-progress-bar>
 
   <div class="mt-16" [formGroup]="formGroup">
-    <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900 mb-3">Company representative</h2>
+    <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900 mb-3">{{ heading }}</h2>
     <p class="text-xl font-normal leading-8 text-[#4C5A6B] mb-8">
-      Tell us who will act on behalf of your organisation on the DOME Marketplace.
+      {{ subtitle }}
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1">First name</label>
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1">First name</label>
         <input
           type="text"
           formControlName="firstName"
@@ -21,14 +21,14 @@
           [ngClass]="formGroup.get('firstName')?.invalid && formGroup.get('firstName')?.touched ? 'border-[#AD1F36]' : 'border-gray-300'" />
         @if (formGroup.get('firstName')?.touched) {
           @if (formGroup.get('firstName')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #AD1F36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">This field is required</p>
           } @else if (formGroup.get('firstName')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
           }
         }
       </div>
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1">Last name</label>
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1">Last name</label>
         <input
           type="text"
           formControlName="lastName"
@@ -36,26 +36,26 @@
           [ngClass]="formGroup.get('lastName')?.invalid && formGroup.get('lastName')?.touched ? 'border-[#AD1F36]' : 'border-gray-300'" />
         @if (formGroup.get('lastName')?.touched) {
           @if (formGroup.get('lastName')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #AD1F36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">This field is required</p>
           } @else if (formGroup.get('lastName')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
           }
         }
       </div>
     </div>
 
     <div class="mb-6">
-      <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1">Professional email</label>
+      <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1">Professional email</label>
       <input
         type="email"
         formControlName="email"
         class="w-full md:w-1/2 px-3 py-2.5 text-sm border rounded-lg bg-white focus:ring-primary-100 focus:border-primary-100"
         [ngClass]="formGroup.get('email')?.invalid && formGroup.get('email')?.touched ? 'border-[#AD1F36]' : 'border-gray-300'" />
       @if (formGroup.get('email')?.invalid && formGroup.get('email')?.touched) {
-        <p class="text-xs mt-1" style="color: #AD1F36">This field is required</p>
+        <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">This field is required</p>
       }
       @if (errorMessage) {
-        <p class="text-xs mt-1" style="color: #AD1F36">{{ errorMessage }}</p>
+        <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #AD1F36">{{ errorMessage }}</p>
       }
     </div>
 

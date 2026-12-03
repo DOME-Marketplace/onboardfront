@@ -1,21 +1,36 @@
-import { Component, ViewEncapsulation, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, ViewEncapsulation, inject, ChangeDetectorRef, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { latinOnly } from '../validators/latin-only.validator';
 import { RegistrationContextService } from '../services/registration-context.service';
-import { FormalLandingComponent } from './components/landing/formal-landing.component';
+import { RegistrationDetailsService, RegistrationDetailsUpdate } from '../services/registration-details.service';
+import { JourneyPosition, JourneyScreen, journeyPosition } from '../journey-progress';
+import { ReviewDetailsComponent } from './components/review-details/review-details.component';
 import { LegalRepresentativeComponent } from './components/legal-representative/legal-representative.component';
 import { LearComponent } from './components/lear/lear.component';
 import { ContractualDocumentsComponent } from './components/contractual-documents/contractual-documents.component';
 import { FormalThankYouComponent } from './components/thank-you/formal-thank-you.component';
+
+export const FORMAL_STEP = {
+  REVIEW: 0,
+  LEGAL_REP: 1,
+  ACCOUNT_ADMIN: 2,
+  DOCUMENTS: 3,
+  COMPLETED: 4,
+} as const;
+
+const LOAD_ERROR = "We couldn't load your registration details. Please try again later.";
+const SAVE_ERROR = "We couldn't save your changes. Please try again.";
+
+type EditableDetails = Pick<RegistrationDetailsUpdate, 'firstName' | 'lastName' | 'companyName' | 'streetAddress' | 'city' | 'postalCode'>;
 
 @Component({
   selector: 'app-onboarding-provider-formal',
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    FormalLandingComponent,
+    ReviewDetailsComponent,
     LegalRepresentativeComponent,
     LearComponent,
     ContractualDocumentsComponent,
@@ -25,14 +40,54 @@ import { FormalThankYouComponent } from './components/thank-you/formal-thank-you
   styleUrl: './onboarding-provider-formal.component.css',
   encapsulation: ViewEncapsulation.None
 })
-export class OnboardingProviderFormalComponent {
+export class OnboardingProviderFormalComponent implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
   private registrationContext = inject(RegistrationContextService);
+  private registrationDetails = inject(RegistrationDetailsService);
 
-  currentStep = 0;
+  readonly Step = FORMAL_STEP;
+
+  currentStep: number = FORMAL_STEP.REVIEW;
+
   isSubmitting = false;
   submitError = '';
+
+  private readonly qrStep = this.registrationContext.getContext().qrStep;
+
+  progress(screen: JourneyScreen): JourneyPosition {
+    return journeyPosition(screen, this.qrStep);
+  }
+
+  reviewForm = new FormGroup({
+    representative: new FormGroup({
+      firstName: new FormControl('', [Validators.required, latinOnly]),
+      lastName: new FormControl('', [Validators.required, latinOnly]),
+      email: new FormControl(''),
+    }),
+    company: new FormGroup({
+      legalName: new FormControl('', [Validators.required, latinOnly]),
+      vatNumber: new FormControl(''),
+      country: new FormControl(''),
+      city: new FormControl('', [Validators.required, latinOnly]),
+      street: new FormControl('', [Validators.required, latinOnly]),
+      postalCode: new FormControl('', [Validators.required, latinOnly]),
+    }),
+  });
+
+  isLoadingDetails = false;
+  detailsLoaded = false;
+  isSavingDetails = false;
+  reviewError = '';
+  private savedDetails: EditableDetails | null = null;
+
+  get reviewRepresentativeGroup(): FormGroup {
+    return this.reviewForm.get('representative') as FormGroup;
+  }
+
+  get reviewCompanyGroup(): FormGroup {
+    return this.reviewForm.get('company') as FormGroup;
+  }
 
   formalForm = new FormGroup({
     legalRepresentative: new FormGroup({
@@ -69,21 +124,144 @@ export class OnboardingProviderFormalComponent {
     return this.formalForm.get('contractualDocuments') as FormGroup;
   }
 
+  legalRepIsRegistrant = new FormControl<boolean | null>(null);
+  learIsRegistrant = new FormControl<boolean | null>(null);
+
   goNext(): void {
     this.currentStep++;
   }
 
   goBack(): void {
+    if (this.isSubmitting) {
+      return;
+    }
     this.currentStep--;
   }
 
+  ngOnInit(): void {
+    this.loadDetails();
+  }
+
+  private loadDetails(): void {
+    const { email, code } = this.registrationContext.getContext();
+    this.isLoadingDetails = true;
+    this.reviewError = '';
+
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    });
+
+    this.http.post<any>('/api/verify-code', { email, code }, { headers })
+      .pipe(finalize(() => {
+        this.isLoadingDetails = false;
+        this.cdr.detectChanges();
+      }))
+      .subscribe({
+        next: (res: any) => {
+          const d = res?.data;
+          if (res && res.success === true && d && typeof d === 'object' && !Array.isArray(d)) {
+            this.reviewForm.patchValue({
+              representative: {
+                firstName: d.firstName || '',
+                lastName: d.lastName || '',
+                email: d.email || email,
+              },
+              company: {
+                legalName: d.companyName || '',
+                vatNumber: d.vatId || '',
+                country: d.country || '',
+                city: d.city || '',
+                street: d.streetAddress || '',
+                postalCode: d.postalCode || '',
+              },
+            });
+            this.savedDetails = this.editedDetails();
+            this.detailsLoaded = true;
+          } else {
+            this.reviewError = res && res.success === false && res.message ? res.message : LOAD_ERROR;
+          }
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.reviewError = err.error?.message || LOAD_ERROR;
+          this.cdr.detectChanges();
+        }
+      });
+  }
+
+  private editedDetails(): EditableDetails {
+    const rep = this.reviewRepresentativeGroup.value;
+    const company = this.reviewCompanyGroup.value;
+    return {
+      firstName: rep.firstName ?? '',
+      lastName: rep.lastName ?? '',
+      companyName: company.legalName ?? '',
+      streetAddress: company.street ?? '',
+      city: company.city ?? '',
+      postalCode: company.postalCode ?? '',
+    };
+  }
+
+  confirmDetails(): void {
+    if (!this.detailsLoaded || this.isSavingDetails || this.reviewForm.invalid) {
+      return;
+    }
+    const edited = this.editedDetails();
+    const saved = this.savedDetails;
+    const changed = !saved || (Object.keys(edited) as (keyof EditableDetails)[]).some((k) => edited[k] !== saved[k]);
+    if (!changed) {
+      this.currentStep = FORMAL_STEP.LEGAL_REP;
+      return;
+    }
+
+    const context = this.registrationContext.getContext();
+    this.isSavingDetails = true;
+    this.reviewError = '';
+
+    this.registrationDetails.update({ email: context.email, code: context.code, vatId: context.vatId, ...edited })
+      .pipe(finalize(() => {
+        this.isSavingDetails = false;
+        this.cdr.detectChanges();
+      }))
+      .subscribe({
+        next: (res) => {
+          if (res && res.success === true) {
+            this.savedDetails = edited;
+            this.registrationContext.setContext({ firstName: edited.firstName, lastName: edited.lastName });
+            this.currentStep = FORMAL_STEP.LEGAL_REP;
+          } else {
+            this.reviewError = res?.message || SAVE_ERROR;
+          }
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.reviewError = err?.error?.message || SAVE_ERROR;
+          this.cdr.detectChanges();
+        }
+      });
+  }
+
   onComplete(): void {
+    if (this.isSubmitting) {
+      return;
+    }
     this.isSubmitting = true;
     this.submitError = '';
 
     const context = this.registrationContext.getContext();
-    const legalRep = this.legalRepGroup.value;
-    const lear = this.learGroup.value;
+
+    const registrant = {
+      firstName: context.firstName,
+      lastName: context.lastName,
+      email: context.email,
+    };
+    const legalRep = this.legalRepIsRegistrant.value === true
+      ? { ...registrant, nationality: '', idCardNumber: '' }
+      : this.legalRepGroup.value;
+    const lear = this.learIsRegistrant.value === true
+      ? { ...registrant, nationality: '', professionalAddress: '', idCardNumber: '', mobilePhone: '' }
+      : this.learGroup.value;
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
@@ -117,7 +295,7 @@ export class OnboardingProviderFormalComponent {
         next: (res: any) => {
           if (res && res.success === true) {
             this.registrationContext.clearContext();
-            this.currentStep = 4;
+            this.currentStep = FORMAL_STEP.COMPLETED;
           } else {
             this.submitError = res?.message || 'Submission failed. Please try again.';
           }

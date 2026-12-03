@@ -1,8 +1,12 @@
-import { Component, ViewEncapsulation, EventEmitter, Input, Output } from '@angular/core';
+import { Component, ViewEncapsulation, EventEmitter, Input, Output, ChangeDetectorRef, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgClass } from '@angular/common';
 import { ProgressBarComponent } from '../../../components/progress-bar/progress-bar.component';
 import { StepFooterComponent } from '../../../components/step-footer/step-footer.component';
+import { JourneyPosition } from '../../../journey-progress';
+import { ContractualDocumentsUploadService } from '../../../services/contractual-documents-upload.service';
+
+export const UPLOAD_SUPPORTED = false;
 
 @Component({
   selector: 'app-contractual-documents',
@@ -14,9 +18,14 @@ import { StepFooterComponent } from '../../../components/step-footer/step-footer
 })
 export class ContractualDocumentsComponent {
   @Input() formGroup!: FormGroup;
+  @Input({ required: true }) progress!: JourneyPosition;
   @Output() complete = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 
+  private uploadService = inject(ContractualDocumentsUploadService);
+  private cdr = inject(ChangeDetectorRef);
+
+  readonly uploadSupported = UPLOAD_SUPPORTED;
   isDragging = false;
   uploadedFiles: File[] = [];
 
@@ -83,6 +92,12 @@ export class ContractualDocumentsComponent {
 
   private addFiles(fileList: FileList): void {
     const filtered = Array.from(fileList).filter(f => this.allowedTypes.includes(f.type));
-    this.uploadedFiles.push(...filtered);
+    if (filtered.length === 0) {
+      return;
+    }
+    this.uploadService.upload(filtered).subscribe(() => {
+      this.uploadedFiles.push(...filtered);
+      this.cdr.markForCheck();
+    });
   }
 }

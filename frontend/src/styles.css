@@ -4,6 +4,8 @@
 @source "../src/**/*.html";
 @source "../src/**/*.ts";
 
+@custom-variant provider (&:where(.provider-flow *));
+
 @theme {
   --color-primary-50: #1E4A8F;
   --color-primary-100: #2D58A7;

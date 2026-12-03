@@ -5,10 +5,10 @@
   overflow: hidden;
 }
 
-.watermark-logo {
+.watermark-icon {
   background-color: #DDE6F6;
-  -webkit-mask-image: url('/assets/themes/dome/dome_logo_watermark.png');
-  mask-image: url('/assets/themes/dome/dome_logo_watermark.png');
+  -webkit-mask-image: url('/assets/logos/DOME_Icon_full.png');
+  mask-image: url('/assets/logos/DOME_Icon_full.png');
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

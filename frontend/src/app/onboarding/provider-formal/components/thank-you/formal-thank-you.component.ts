@@ -8,7 +8,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
   encapsulation: ViewEncapsulation.None
 })
 export class FormalThankYouComponent {
-  goHome(): void {
+  logIntoDome(): void {
     window.location.href = 'https://dome-marketplace-sbx.org/';
   }
 }

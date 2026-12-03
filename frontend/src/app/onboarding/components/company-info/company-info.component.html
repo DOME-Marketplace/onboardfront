@@ -1,5 +1,8 @@
 <div class="max-w-[846px] mx-auto px-6 pb-24 overflow-y-auto h-full">
-  <app-progress-bar [currentStep]="3" [totalSteps]="3" stepTitle="Company information">
+  <app-progress-bar
+    [currentStep]="progress?.step ?? 3"
+    [totalSteps]="progress?.total ?? 3"
+    [stepTitle]="progress?.label ?? 'Company information'">
   </app-progress-bar>
 
   <div class="mt-16" [formGroup]="formGroup">
@@ -13,7 +16,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div>
         <label
-          class="flex items-center gap-1 text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+          class="flex items-center gap-1 text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
         >
           Legal name
           <div class="relative group inline-flex">
@@ -31,7 +34,7 @@
               />
             </svg>
             <div
-              class="absolute bottom-6 left-0 w-64 bg-gray-800 text-white text-xs rounded-md px-3 py-2 hidden group-hover:block z-20 leading-relaxed shadow-lg"
+              class="absolute bottom-6 left-0 w-64 bg-gray-800 text-white text-xs provider:text-sm provider:font-normal rounded-md px-3 py-2 hidden group-hover:block z-20 leading-relaxed provider:leading-5 shadow-lg"
             >
               The name must be the legal name of the company as it appears in the records of
               incorporation of your company
@@ -50,16 +53,16 @@
         />
         @if (formGroup.get('legalName')?.touched) {
           @if (formGroup.get('legalName')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
           } @else if (formGroup.get('legalName')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">
               Only Latin alphabet characters are allowed
             </p>
           }
         }
       </div>
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
           >Country</label
         >
         <app-country-select
@@ -72,14 +75,14 @@
         >
         </app-country-select>
         @if (formGroup.get('country')?.invalid && formGroup.get('country')?.touched) {
-          <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+          <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
         }
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
           >VAT national number (without any international prefix)</label
         >
         <div class="flex items-center gap-2">
@@ -97,9 +100,9 @@
         </div>
         @if (formGroup.get('vatNumber')?.touched) {
           @if (formGroup.get('vatNumber')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
           } @else if (formGroup.get('vatNumber')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">
               Only Latin alphabet characters are allowed
             </p>
           }
@@ -107,7 +110,7 @@
       </div>
 
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
           >City</label
         >
         <input
@@ -122,9 +125,9 @@
         />
         @if (formGroup.get('city')?.touched) {
           @if (formGroup.get('city')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
           } @else if (formGroup.get('city')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">
               Only Latin alphabet characters are allowed
             </p>
           }
@@ -134,7 +137,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
           >Street name and number</label
         >
         <input
@@ -149,16 +152,16 @@
         />
         @if (formGroup.get('street')?.touched) {
           @if (formGroup.get('street')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
           } @else if (formGroup.get('street')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">
               Only Latin alphabet characters are allowed
             </p>
           }
         }
       </div>
       <div>
-        <label class="block text-sm font-semibold leading-4 tracking-[0.5px] text-[#4C5A6B] mb-1"
+        <label class="block text-sm font-semibold leading-4 provider:leading-5 tracking-[0.5px] text-[#4C5A6B] mb-1"
           >Postal code</label
         >
         <input
@@ -173,9 +176,9 @@
         />
         @if (formGroup.get('postalCode')?.touched) {
           @if (formGroup.get('postalCode')?.errors?.['required']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">This field is required</p>
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">This field is required</p>
           } @else if (formGroup.get('postalCode')?.errors?.['latinOnly']) {
-            <p class="text-xs mt-1" style="color: #ad1f36">
+            <p class="text-xs provider:text-sm provider:leading-4 mt-1" style="color: #ad1f36">
               Only Latin alphabet characters are allowed
             </p>
           }
@@ -184,14 +187,14 @@
     </div>
 
     @if (errorMessage) {
-      <p class="text-xs mt-4" style="color: #ad1f36">{{ errorMessage }}</p>
+      <p class="text-xs provider:text-sm provider:leading-4 mt-4" style="color: #ad1f36">{{ errorMessage }}</p>
     }
   </div>
 </div>
 
 <app-step-footer
   [showBack]="true"
-  [nextLabel]="isLoading ? 'Registering...' : 'Complete your registration'"
+  [nextLabel]="isLoading ? busyLabel : nextLabel"
   [nextDisabled]="formGroup.invalid || isLoading"
   (back)="back.emit()"
   (next)="onComplete()"

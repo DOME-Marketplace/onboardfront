@@ -3,6 +3,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgClass } from '@angular/common';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { StepFooterComponent } from '../step-footer/step-footer.component';
+import { JourneyPosition } from '../../journey-progress';
 
 @Component({
   selector: 'app-representative',
@@ -14,9 +15,12 @@ import { StepFooterComponent } from '../step-footer/step-footer.component';
 })
 export class RepresentativeComponent {
   @Input() formGroup!: FormGroup;
+  @Input() heading = 'Company representative';
+  @Input() subtitle = 'Tell us who will act on behalf of your organisation on the DOME Marketplace.';
   @Input() confirmText = 'I confirm I am authorised to use this account for procurement-related actions.';
   @Input() isLoading = false;
   @Input() errorMessage = '';
+  @Input() progress: JourneyPosition | null = null;
   @Output() next = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 

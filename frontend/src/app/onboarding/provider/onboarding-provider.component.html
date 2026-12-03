@@ -8,40 +8,44 @@
 @switch (currentStep) {
   @case (0) {
     <app-provider-landing
-      [meetsRequirementsControl]="meetsRequirementsControl"
-      (next)="goNext()">
+      (next)="acceptAndContinue()">
     </app-provider-landing>
-  }
-  @case (1) {
-    <app-terms
-      [acceptTermsControl]="acceptTermsControl"
-      termsLabel="DOME Terms and Conditions for Providers"
-      termsUrl="https://dome-marketplace.eu/assets/documents/terms.pdf"
-      (next)="goNext()"
-      (back)="goBack()">
-    </app-terms>
   }
   @case (2) {
     <app-representative
       [formGroup]="representativeGroup"
+      [progress]="progress('contact')"
       [isLoading]="isValidatingEmail"
       [errorMessage]="emailError"
-      confirmText="I confirm I am authorised to manage this account on behalf of my organisation."
+      heading="Your contact details"
+      subtitle="Enter your contact details as the person completing this registration."
+      confirmText="I confirm that I am authorised to register my organisation on the DOME Marketplace."
       (next)="validateEmailAndNext()"
-      (back)="goBack()">
+      (back)="backToStart()">
     </app-representative>
   }
   @case (4) {
     <app-company-info
       [formGroup]="companyGroup"
+      [progress]="progress('company')"
       [isLoading]="isRegistering"
       [errorMessage]="registerError"
+      nextLabel="Validate"
+      busyLabel="Validating..."
       (complete)="onComplete()"
       (back)="goBackToRepresentative()">
     </app-company-info>
   }
   @case (5) {
-    <app-provider-success></app-provider-success>
+    <app-provider-qr
+      [credentialOfferPage]="credentialOfferPage"
+      [progress]="progress('qr')"
+      (next)="continueFromQr()"
+      (back)="backFromQr()">
+    </app-provider-qr>
+  }
+  @case (6) {
+    <app-provider-success [progress]="progress('registered')"></app-provider-success>
   }
 }
 </div>
@@ -64,8 +68,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 110 20A10 10 0 0112 2z" />
           </svg>
         </div>
-        <h2 class="text-2xl font-bold text-gray-900">Company profile already registered</h2>
-        <p class="text-base text-gray-600">
+        <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900">Company profile already registered</h2>
+        <p class="text-base leading-7 text-gray-600">
           A company profile with this ID already exists.<br>
           If you belong to this organisation, please contact us.
         </p>
@@ -97,8 +101,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 110 20A10 10 0 0112 2z" />
           </svg>
         </div>
-        <h2 class="text-2xl font-bold text-gray-900">Email already registered</h2>
-        <p class="text-base text-gray-600 max-w-md">
+        <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900">Email already registered</h2>
+        <p class="text-base leading-7 text-gray-600 max-w-md">
           This email address is already registered, please log in using your credentials or contact us if you need support.
         </p>
       </div>

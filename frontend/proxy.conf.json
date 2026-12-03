@@ -3,5 +3,15 @@
     "target": "https://onboard.sbx.evidenceledger.eu",
     "secure": true,
     "changeOrigin": true
+  },
+  "/qr": {
+    "target": "https://onboard.sbx.evidenceledger.eu",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/myassets": {
+    "target": "https://onboard.sbx.evidenceledger.eu",
+    "secure": true,
+    "changeOrigin": true
   }
 }

@@ -18,9 +18,12 @@ export class CountrySelectComponent {
   @Input() countries: Country[] = [];
   @Input() value = '';
   @Input() hasError = false;
+  @Input() variant: 'default' | 'v2' = 'default';
+  @Input() disabled = false;
   @Output() valueChange = new EventEmitter<string>();
 
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('toggleButton') toggleButton?: ElementRef<HTMLButtonElement>;
 
   isOpen = false;
   searchText = '';
@@ -28,6 +31,10 @@ export class CountrySelectComponent {
 
   get selectedCountry(): Country | undefined {
     return this.countries.find(c => c.code === this.value);
+  }
+
+  get selectedLabel(): string {
+    return this.selectedCountry?.name ?? '';
   }
 
   get filteredCountries(): Country[] {
@@ -41,6 +48,7 @@ export class CountrySelectComponent {
   }
 
   open(): void {
+    if (this.disabled) return;
     this.isOpen = true;
     this.searchText = '';
     this.justOpened = true;
@@ -55,6 +63,17 @@ export class CountrySelectComponent {
     this.valueChange.emit(country.code);
     this.isOpen = false;
     this.searchText = '';
+  }
+
+  close(): void {
+    this.isOpen = false;
+    this.searchText = '';
+  }
+
+  closeAndFocusBox(): void {
+    if (!this.isOpen) return;
+    this.close();
+    setTimeout(() => this.toggleButton?.nativeElement.focus());
   }
 
   @HostListener('document:click', ['$event'])
