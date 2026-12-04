@@ -9,4 +9,6 @@ import { OnboardingProviderComponent } from './onboarding-provider.component';
   styleUrl: './onboarding-provider-layout.component.css',
   encapsulation: ViewEncapsulation.None
 })
-export class OnboardingProviderLayoutComponent {}
+export class OnboardingProviderLayoutComponent {
+  startPage = true;
+}

@@ -1,33 +1,40 @@
-<div class="flex items-center justify-center min-h-full px-6">
-<div class="max-w-[846px] w-full">
-  <div class="w-16 h-16 mb-6 dome-icon" aria-label="DOME"></div>
+<div class="ps-scroller h-full overflow-y-auto">
+<div class="ps-col ps-has-footer min-h-full flex flex-col">
+  <app-progress-bar
+    [currentStep]="progress.step"
+    [totalSteps]="progress.total"
+    [stepTitle]="progress.label"
+    [counted]="progress.counted">
+  </app-progress-bar>
 
-  <h1 class="text-[40px] font-bold tracking-tight text-gray-900 mb-4">Thank you for your registration!</h1>
-
-  <p class="text-[28px] leading-10 font-semibold text-[#4C5A6B] mb-8">
-    You will receive an email with instructions to set up your digital
-    wallet and access DOME.
-  </p>
-
-  <h3 class="text-lg font-bold text-gray-900 mb-2">What's next</h3>
-  <p class="text-base leading-7 text-[#4C5A6B] mb-8">
-    To publish and sell your services on the DOME Marketplace, you'll need to complete the formal
-    onboarding. You can start now or complete it later from your dashboard.
-  </p>
-
-  <div class="flex items-center gap-4">
-    <button
-      type="button"
-      class="px-5 py-3 text-sm font-medium rounded-md border border-primary-100 text-primary-100 bg-white hover:bg-gray-50 transition-colors cursor-pointer"
-      (click)="completeOnboarding()">
-      Complete the onboarding
-    </button>
-    <button
-      type="button"
-      class="px-5 py-3 text-sm font-medium text-white rounded-md bg-primary-100 hover:bg-primary-50 transition-colors cursor-pointer"
-      (click)="goHome()">
-      Go to DOME home
-    </button>
+  <div class="ps-stage">
+    <div class="ps-panel">
+      <section class="ps-half ps-done" aria-label="Done">
+        <p class="ps-item"><span class="ps-box ps-box-done" role="img" aria-label="Done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Company Registered<span class="ps-status">Done</span></p>
+        <h1>Your company is registered</h1>
+        <p class="ps-lead">Your company has been successfully registered to the DOME Marketplace!</p>
+        <svg class="ps-tip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </section>
+      <section class="ps-half ps-next" aria-label="Next step">
+        <p class="ps-item"><span class="ps-box ps-box-open" role="img" aria-label="Not done yet"></span>Company Verified<span class="ps-status">Next step</span></p>
+        <h2>Company Verification</h2>
+        <p class="ps-body">In order to be fully onboarded as a provider and be able to list your services on DOME, your company still needs to be verified.</p>
+        <p class="ps-body ps-body-more">A few more steps in order to be able to sell on DOME Marketplace.</p>
+        <button type="button" class="ps-btn-primary" (click)="completeOnboarding()">
+          Complete Onboarding
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </section>
+    </div>
   </div>
 </div>
 </div>
+
+<footer class="ps-footer">
+  <div class="ps-footer-in">
+    <div class="ps-later">
+      <p>Want to resume the onboarding later?</p>
+      <button type="button" class="ps-btn-small" (click)="loginToMarketplace()">Login to the DOME Marketplace</button>
+    </div>
+  </div>
+</footer>

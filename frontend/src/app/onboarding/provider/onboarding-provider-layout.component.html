@@ -1,6 +1,24 @@
-<header class="w-full bg-primary-100 px-8 py-4">
-  <img src="assets/themes/dome/dome-logo.svg" alt="DOME" class="h-10" />
+<header class="w-full bg-primary-100 py-4 px-8">
+  @if (startPage) {
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <img src="assets/themes/dome/dome-logo.svg" alt="DOME" class="h-10" />
+        <span class="hidden min-[531px]:block w-px h-10 mx-6 bg-[#D8DADE]" aria-hidden="true"></span>
+        <span class="hidden min-[531px]:block text-sm font-semibold tracking-[0.5px] text-white">PROVIDER REGISTRATION</span>
+      </div>
+      <a
+        href="https://dome-marketplace-sbx.org/"
+        class="flex items-center gap-3 px-4 py-2 text-sm font-semibold tracking-[0.5px] text-white hover:underline">
+        Exit registration
+        <svg class="w-4 h-[17px] shrink-0" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.25 5V3.25a2.5 2.5 0 0 0-2.5-2.5h-4.5a2.5 2.5 0 0 0-2.5 2.5v10.5a2.5 2.5 0 0 0 2.5 2.5h4.5a2.5 2.5 0 0 0 2.5-2.5V12M4.75 8.5h10.5M11.5 4.75l3.75 3.75-3.75 3.75"/>
+        </svg>
+      </a>
+    </div>
+  } @else {
+    <img src="assets/themes/dome/dome-logo.svg" alt="DOME" class="h-10" />
+  }
 </header>
-<main class="h-[calc(100vh-66px)] bg-gray-50 overflow-hidden">
-  <app-onboarding-provider></app-onboarding-provider>
+<main class="provider-flow overflow-hidden h-[calc(100vh-66px)] has-[app-provider-qr]:h-[calc(100vh-72px)] bg-gray-50">
+  <app-onboarding-provider (startPageChange)="startPage = $event"></app-onboarding-provider>
 </main>

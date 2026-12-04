@@ -5,6 +5,9 @@ export interface RegistrationContext {
   vatId: string;
   email: string;
   code: string;
+  firstName: string;
+  lastName: string;
+  qrStep: boolean;
 }
 
 @Injectable({
@@ -14,7 +17,10 @@ export class RegistrationContextService {
   private context = new BehaviorSubject<RegistrationContext>({
     vatId: '',
     email: '',
-    code: ''
+    code: '',
+    firstName: '',
+    lastName: '',
+    qrStep: false
   });
 
   context$ = this.context.asObservable();
@@ -34,7 +40,10 @@ export class RegistrationContextService {
     this.context.next({
       vatId: '',
       email: '',
-      code: ''
+      code: '',
+      firstName: '',
+      lastName: '',
+      qrStep: false
     });
   }
 }

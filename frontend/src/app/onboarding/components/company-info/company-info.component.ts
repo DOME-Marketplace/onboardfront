@@ -4,6 +4,7 @@ import { NgClass } from '@angular/common';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { StepFooterComponent } from '../step-footer/step-footer.component';
 import { CountrySelectComponent, Country } from '../country-select/country-select.component';
+import { JourneyPosition } from '../../journey-progress';
 
 @Component({
   selector: 'app-company-info',
@@ -18,6 +19,9 @@ export class CompanyInfoComponent {
   @Input() isLoading = false;
   @Input() errorMessage = '';
   @Input() countries: Country[] = EU_EFTA_COUNTRIES;
+  @Input() progress: JourneyPosition | null = null;
+  @Input() nextLabel = 'Complete your registration';
+  @Input() busyLabel = 'Registering...';
   @Output() complete = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 

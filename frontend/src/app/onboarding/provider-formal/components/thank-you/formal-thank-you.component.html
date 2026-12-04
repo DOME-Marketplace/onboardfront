@@ -1,18 +1,25 @@
-<div class="flex items-center justify-center min-h-full px-6">
-  <div class="max-w-[846px] w-full">
-    <div class="w-16 h-16 mb-6 dome-icon" aria-label="DOME"></div>
+<div class="ps-scroller h-full overflow-y-auto">
+<div class="ps-col min-h-full flex flex-col">
+  <div class="ps-stage">
+    <section class="ps-panel" aria-labelledby="ty-title">
+      <p class="ps-item"><span class="ps-box ps-box-open" role="img" aria-label="Not done yet"></span>Company Verified<span class="ps-status">Pending</span></p>
+      <h1 id="ty-title">Company Verification Pending</h1>
+      <p class="ty-thanks">Thank you for completing the process</p>
 
-    <h1 class="text-[40px] font-bold tracking-tight text-gray-900 mb-4">Process completed!</h1>
+      <div class="ty-steps">
+        <h2 class="ty-label">Next steps:</h2>
+        <ol>
+          <li class="ty-now"><span class="ty-num" aria-hidden="true">1</span><h3 class="ty-label">Submit your documents</h3><p class="ps-body">Send the required documentation to <a class="ty-mail" href="mailto:onboarding@dome-marketplace.eu">onboarding&#64;dome-marketplace.eu</a>.</p></li>
+          <li><span class="ty-num" aria-hidden="true">2</span><h3 class="ty-label">We review your documents</h3><p class="ps-body">Our team will review your submission and keep you informed of its status.</p></li>
+          <li><span class="ty-num" aria-hidden="true">3</span><h3 class="ty-label">Welcome to DOME Marketplace!</h3><p class="ps-body">Once your documentation is approved, your provider onboarding is complete.</p></li>
+        </ol>
+      </div>
 
-    <p class="text-[28px] leading-10 font-semibold text-[#4C5A6B] mb-8">
-      Our team will review the documents and get back to you by email within 14 days with an update on the status.
-    </p>
-
-    <button
-      type="button"
-      class="px-5 py-3 text-sm font-medium text-white rounded-md bg-primary-100 hover:bg-primary-50 transition-colors cursor-pointer"
-      (click)="goHome()">
-      Go to DOME home
-    </button>
+      <button type="button" class="ps-btn-primary" (click)="logIntoDome()">
+        Login
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </section>
   </div>
+</div>
 </div>

@@ -1,0 +1,188 @@
+<div class="overflow-y-auto h-full">
+<div class="max-w-[894px] mx-auto px-6 pb-20">
+  <app-progress-bar
+    variant="v2"
+    [currentStep]="progress.step"
+    [totalSteps]="progress.total"
+    [stepTitle]="progress.label">
+  </app-progress-bar>
+
+  <h1 class="mt-10 min-[641px]:mt-3 text-[40px] leading-[1.2] py-1.5 font-bold text-gray-900 mb-4">Review your registration details</h1>
+
+  <div [attr.inert]="isInert ? '' : null">
+  <div class="mt-8" [formGroup]="representativeGroup">
+    <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900 mb-2">Your contact details</h2>
+    <p class="text-xl font-normal leading-8 text-[#4C5A6B]">
+      Enter your contact details as the person completing this registration.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mt-8">
+      <div>
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">First name</label>
+        <input
+          type="text"
+          formControlName="firstName"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+          [ngClass]="representativeGroup.get('firstName')?.invalid && representativeGroup.get('firstName')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+        @if (representativeGroup.get('firstName')?.touched) {
+          @if (representativeGroup.get('firstName')?.errors?.['required']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+          } @else if (representativeGroup.get('firstName')?.errors?.['latinOnly']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+          }
+        }
+      </div>
+      <div>
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">Last name</label>
+        <input
+          type="text"
+          formControlName="lastName"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+          [ngClass]="representativeGroup.get('lastName')?.invalid && representativeGroup.get('lastName')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+        @if (representativeGroup.get('lastName')?.touched) {
+          @if (representativeGroup.get('lastName')?.errors?.['required']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+          } @else if (representativeGroup.get('lastName')?.errors?.['latinOnly']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+          }
+        }
+      </div>
+
+      <div class="opacity-60">
+        <label for="review-email" class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">Professional email</label>
+        <input
+          id="review-email"
+          type="email"
+          disabled
+          [value]="representativeGroup.get('email')?.value"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border border-[#BCBFC7] rounded-md bg-white cursor-not-allowed" />
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-10" [formGroup]="companyGroup">
+    <h2 class="text-xl md:text-2xl lg:text-[30px] font-bold text-gray-900 mb-2">Company information</h2>
+    <p class="text-xl font-normal leading-8 text-[#4C5A6B]">
+      Review your organisation's details to make sure all the information is accurate and up to date.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mt-8">
+      <div>
+        <label class="flex items-center gap-2 text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">
+          Legal name
+          <div class="relative group inline-flex">
+            <svg class="w-4 h-4 text-[#4C5A6B] cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="absolute bottom-6 left-0 w-64 bg-gray-800 text-white text-sm font-normal tracking-normal rounded-md px-3 py-2 hidden group-hover:block z-20 leading-5 shadow-lg">
+              The name must be the legal name of the company as it appears in the records of
+              incorporation of your company
+            </div>
+          </div>
+        </label>
+        <input
+          type="text"
+          formControlName="legalName"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+          [ngClass]="companyGroup.get('legalName')?.invalid && companyGroup.get('legalName')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+        @if (companyGroup.get('legalName')?.touched) {
+          @if (companyGroup.get('legalName')?.errors?.['required']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+          } @else if (companyGroup.get('legalName')?.errors?.['latinOnly']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+          }
+        }
+      </div>
+      <div class="opacity-60">
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">VAT national number (without any international prefix)</label>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-gray-500 shrink-0">VATCC-</span>
+          <input
+            type="text"
+            disabled
+            [value]="companyGroup.get('vatNumber')?.value"
+            class="flex-1 w-full h-10 px-3 text-sm text-[#4C5A6B] border border-[#BCBFC7] rounded-md bg-white cursor-not-allowed" />
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-4 mt-4">
+      <div class="opacity-60">
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">Country</label>
+        <app-country-select
+          variant="v2"
+          [disabled]="true"
+          [countries]="countries"
+          [value]="companyGroup.get('country')?.value">
+        </app-country-select>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">City</label>
+        <input
+          type="text"
+          formControlName="city"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+          [ngClass]="companyGroup.get('city')?.invalid && companyGroup.get('city')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+        @if (companyGroup.get('city')?.touched) {
+          @if (companyGroup.get('city')?.errors?.['required']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+          } @else if (companyGroup.get('city')?.errors?.['latinOnly']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+          }
+        }
+      </div>
+      <div>
+        <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">Postal code</label>
+        <input
+          type="text"
+          formControlName="postalCode"
+          class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+          [ngClass]="companyGroup.get('postalCode')?.invalid && companyGroup.get('postalCode')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+        @if (companyGroup.get('postalCode')?.touched) {
+          @if (companyGroup.get('postalCode')?.errors?.['required']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+          } @else if (companyGroup.get('postalCode')?.errors?.['latinOnly']) {
+            <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block text-sm font-semibold leading-5 tracking-[0.5px] text-[#4C5A6B] mb-2">Street name and number</label>
+      <input
+        type="text"
+        formControlName="street"
+        class="w-full h-10 px-3 text-sm text-[#4C5A6B] border rounded-md bg-white focus:ring-primary-100 focus:border-primary-100"
+        [ngClass]="companyGroup.get('street')?.invalid && companyGroup.get('street')?.touched ? 'border-[#AD1F36]' : 'border-[#BCBFC7]'" />
+      @if (companyGroup.get('street')?.touched) {
+        @if (companyGroup.get('street')?.errors?.['required']) {
+          <p class="text-sm leading-4 mt-1" style="color: #AD1F36">This field is required</p>
+        } @else if (companyGroup.get('street')?.errors?.['latinOnly']) {
+          <p class="text-sm leading-4 mt-1" style="color: #AD1F36">Only Latin alphabet characters are allowed</p>
+        }
+      }
+    </div>
+  </div>
+  </div>
+
+  @if (errorMessage) {
+    <p class="text-sm leading-4 mt-4" style="color: #AD1F36">{{ errorMessage }}</p>
+  }
+
+  <div class="flex justify-center mt-10">
+    <button
+      type="button"
+      class="min-w-[120px] h-12 px-5 text-sm font-medium tracking-[0.5px] text-white rounded-md bg-primary-100 transition-colors"
+      [ngClass]="isInert || isInvalid ? 'opacity-60 cursor-not-allowed' : 'hover:bg-primary-50 cursor-pointer'"
+      [disabled]="isInert || isInvalid"
+      (click)="onConfirm()">
+      {{ buttonLabel }}
+    </button>
+  </div>
+
+  <div class="mt-10 p-4 bg-[#FFF8E1] border border-[#F5E0A3] rounded-lg text-center text-sm leading-5 text-[#4C5A6B]">
+    <p>If any of the information in the non-editable fields is incorrect, please contact <a href="mailto:digitalidentitysupport@dome-marketplace.eu" class="text-primary-100 underline hover:text-primary-50 select-text">digitalidentitysupport&#64;dome-marketplace.eu</a>.</p>
+  </div>
+</div>
+</div>

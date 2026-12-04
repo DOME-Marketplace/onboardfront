@@ -1,8 +1,9 @@
 import { Component, ViewEncapsulation, EventEmitter, Input, Output } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgClass } from '@angular/common';
 import { ProgressBarComponent } from '../../../components/progress-bar/progress-bar.component';
 import { StepFooterComponent } from '../../../components/step-footer/step-footer.component';
+import { JourneyPosition } from '../../../journey-progress';
 import { CountrySelectComponent, Country } from '../../../components/country-select/country-select.component';
 
 @Component({
@@ -15,6 +16,8 @@ import { CountrySelectComponent, Country } from '../../../components/country-sel
 })
 export class LegalRepresentativeComponent {
   @Input() formGroup!: FormGroup;
+  @Input({ required: true }) progress!: JourneyPosition;
+  @Input() isRegistrantControl!: FormControl<boolean | null>;
   @Output() next = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 
@@ -52,8 +55,17 @@ export class LegalRepresentativeComponent {
     { code: 'CH', name: 'Switzerland' },
   ];
 
+  get isNextDisabled(): boolean {
+    const isRegistrant = this.isRegistrantControl.value;
+    return isRegistrant === null || (isRegistrant === false && this.formGroup.invalid);
+  }
+
   onNext(): void {
-    if (this.formGroup.invalid) {
+    const isRegistrant = this.isRegistrantControl.value;
+    if (isRegistrant === null) {
+      return;
+    }
+    if (isRegistrant === false && this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
       return;
     }
