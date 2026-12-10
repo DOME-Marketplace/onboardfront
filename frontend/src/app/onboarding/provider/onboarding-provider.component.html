@@ -13,6 +13,7 @@
   }
   @case (2) {
     <app-representative
+      variant="v2"
       [formGroup]="representativeGroup"
       [progress]="progress('contact')"
       [isLoading]="isValidatingEmail"
@@ -26,6 +27,7 @@
   }
   @case (4) {
     <app-company-info
+      variant="v2"
       [formGroup]="companyGroup"
       [progress]="progress('company')"
       [isLoading]="isRegistering"

@@ -1,5 +1,6 @@
-<div class="max-w-[846px] mx-auto px-6 pb-24 overflow-y-auto h-full">
+<div class="max-w-[846px] provider:max-w-[894px] mx-auto px-6 pb-24 provider:pb-32 overflow-y-auto h-full">
   <app-progress-bar
+    [variant]="variant"
     [currentStep]="progress?.step ?? 3"
     [totalSteps]="progress?.total ?? 3"
     [stepTitle]="progress?.label ?? 'Company information'">
@@ -193,6 +194,7 @@
 </div>
 
 <app-step-footer
+  [variant]="variant"
   [showBack]="true"
   [nextLabel]="isLoading ? busyLabel : nextLabel"
   [nextDisabled]="formGroup.invalid || isLoading"

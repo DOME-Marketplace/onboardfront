@@ -1,5 +1,6 @@
-<div class="max-w-[846px] mx-auto px-6 pb-28 min-[641px]:pb-[92px]">
+<div class="max-w-[894px] mx-auto px-6 pb-28">
   <app-progress-bar
+    variant="v2"
     [currentStep]="progress.step"
     [totalSteps]="progress.total"
     [stepTitle]="progress.label">
@@ -74,11 +75,11 @@
   </details>
 </div>
 
-<footer class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 px-6 min-[641px]:px-8 py-4 z-40">
-  <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+<footer class="fixed bottom-0 left-0 w-full bg-[#F7F9FD] border-t border-[#B6CAEC] px-6 pt-[23px] pb-6 z-40">
+  <div class="max-w-[846px] mx-auto flex items-center justify-between gap-4">
     <button
       type="button"
-      class="text-sm font-medium text-primary-100 hover:underline cursor-pointer"
+      class="min-w-[120px] h-12 px-5 text-sm font-medium tracking-[0.5px] text-primary-100 rounded-md hover:underline cursor-pointer"
       (click)="back.emit()">
       Back
     </button>
@@ -86,7 +87,7 @@
       <p class="hidden min-[641px]:block text-sm leading-4 tracking-[0.5px] text-gray-500 text-right">Wallet and credential ready?</p>
       <button
         type="button"
-        class="px-5 py-3 text-sm font-medium text-white rounded-md border border-transparent bg-primary-100 hover:bg-primary-50 transition-colors cursor-pointer"
+        class="min-w-[120px] h-12 px-5 text-sm font-medium tracking-[0.5px] text-white rounded-md bg-primary-100 hover:bg-primary-50 transition-colors cursor-pointer"
         (click)="next.emit()">
         Continue
       </button>

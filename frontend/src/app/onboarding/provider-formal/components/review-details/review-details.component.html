@@ -1,5 +1,5 @@
 <div class="overflow-y-auto h-full">
-<div class="max-w-[894px] mx-auto px-6 pb-20">
+<div class="max-w-[894px] mx-auto px-6 pb-32">
   <app-progress-bar
     variant="v2"
     [currentStep]="progress.step"
@@ -7,7 +7,7 @@
     [stepTitle]="progress.label">
   </app-progress-bar>
 
-  <h1 class="mt-10 min-[641px]:mt-3 text-[40px] leading-[1.2] py-1.5 font-bold text-gray-900 mb-4">Review your registration details</h1>
+  <h1 class="mt-10 min-[641px]:mt-3 text-[40px] leading-[1.2] py-1.5 font-bold tracking-tight text-gray-900 mb-4">Review your registration details</h1>
 
   <div [attr.inert]="isInert ? '' : null">
   <div class="mt-8" [formGroup]="representativeGroup">
@@ -170,19 +170,16 @@
     <p class="text-sm leading-4 mt-4" style="color: #AD1F36">{{ errorMessage }}</p>
   }
 
-  <div class="flex justify-center mt-10">
-    <button
-      type="button"
-      class="min-w-[120px] h-12 px-5 text-sm font-medium tracking-[0.5px] text-white rounded-md bg-primary-100 transition-colors"
-      [ngClass]="isInert || isInvalid ? 'opacity-60 cursor-not-allowed' : 'hover:bg-primary-50 cursor-pointer'"
-      [disabled]="isInert || isInvalid"
-      (click)="onConfirm()">
-      {{ buttonLabel }}
-    </button>
-  </div>
-
   <div class="mt-10 p-4 bg-[#FFF8E1] border border-[#F5E0A3] rounded-lg text-center text-sm leading-5 text-[#4C5A6B]">
     <p>If any of the information in the non-editable fields is incorrect, please contact <a href="mailto:digitalidentitysupport@dome-marketplace.eu" class="text-primary-100 underline hover:text-primary-50 select-text">digitalidentitysupport&#64;dome-marketplace.eu</a>.</p>
   </div>
 </div>
 </div>
+
+<app-step-footer
+  variant="v2"
+  [showBack]="false"
+  [nextLabel]="buttonLabel"
+  [nextDisabled]="isInert || isInvalid"
+  (next)="onConfirm()">
+</app-step-footer>

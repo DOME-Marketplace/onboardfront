@@ -4,12 +4,13 @@ import { NgClass } from '@angular/common';
 import { CountrySelectComponent, Country } from '../../../components/country-select/country-select.component';
 import { EU_EFTA_COUNTRIES } from '../../../components/company-info/company-info.component';
 import { ProgressBarComponent } from '../../../components/progress-bar/progress-bar.component';
+import { StepFooterComponent } from '../../../components/step-footer/step-footer.component';
 import { JourneyPosition } from '../../../journey-progress';
 
 @Component({
   selector: 'app-review-details',
   standalone: true,
-  imports: [ReactiveFormsModule, NgClass, CountrySelectComponent, ProgressBarComponent],
+  imports: [ReactiveFormsModule, NgClass, CountrySelectComponent, ProgressBarComponent, StepFooterComponent],
   templateUrl: './review-details.component.html',
   encapsulation: ViewEncapsulation.None,
   styles: [`:host { display: block; height: 100%; }`]

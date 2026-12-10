@@ -20,6 +20,7 @@ export class CompanyInfoComponent {
   @Input() errorMessage = '';
   @Input() countries: Country[] = EU_EFTA_COUNTRIES;
   @Input() progress: JourneyPosition | null = null;
+  @Input() variant: 'default' | 'v2' = 'default';
   @Input() nextLabel = 'Complete your registration';
   @Input() busyLabel = 'Registering...';
   @Output() complete = new EventEmitter<void>();
