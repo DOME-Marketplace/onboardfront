@@ -1,7 +1,3 @@
-<app-ending-card item="Registration complete" status="Done" [done]="true" heading="Thank you for your registration!" [thanks]="walletReady ? 'Discover what DOME has to offer' : ''" actionLabel="Go to DOME home" (action)="goHome()">
-  @if (walletReady) {
-    <p class="ps-body ty-body">You can now log in with your DOME wallet to explore services, connect with providers and find the right solutions for your organisation.</p>
-  } @else {
-    <p class="ps-body ty-body">You will receive an email with instructions to set up your digital wallet and access DOME.</p>
-  }
+<app-ending-card item="Registration complete" status="Done" [done]="true" heading="Thank you for your registration!" thanks="Discover what DOME has to offer" actionLabel="Go to DOME home" (action)="goHome()">
+  <p class="ps-body ty-body">You can now log in with your DOME wallet to explore services, connect with providers and find the right solutions for your organisation.</p>
 </app-ending-card>
