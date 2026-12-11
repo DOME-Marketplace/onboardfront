@@ -112,10 +112,6 @@ export class OnboardingComponent {
     return journeyPosition(screen, !registered || isCredentialOfferPage(this.credentialOfferPage), CUSTOMER_JOURNEY);
   }
 
-  get walletReady(): boolean {
-    return isCredentialOfferPage(this.credentialOfferPage);
-  }
-
   continueFromQr(): void {
     this.currentStep = SUCCESS_STEP;
   }
