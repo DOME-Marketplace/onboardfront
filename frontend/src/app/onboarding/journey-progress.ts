@@ -21,6 +21,12 @@ export const JOURNEY: ReadonlyArray<{ screen: JourneyScreen; label: string; coun
   { screen: 'contractualDocuments', label: 'Contractual documents', counted: true },
 ];
 
+export const CUSTOMER_JOURNEY: typeof JOURNEY = [
+  { screen: 'contact', label: 'Company representative', counted: true },
+  { screen: 'company', label: 'Company information', counted: true },
+  { screen: 'qr', label: 'DOME wallet', counted: true },
+];
+
 export interface JourneyPosition {
   step: number;
   total: number;
@@ -28,8 +34,8 @@ export interface JourneyPosition {
   counted: boolean;
 }
 
-export function journeyPosition(screen: JourneyScreen, withQrStep: boolean): JourneyPosition {
-  const screens = JOURNEY.filter((s) => withQrStep || s.screen !== 'qr');
+export function journeyPosition(screen: JourneyScreen, withQrStep: boolean, journey = JOURNEY): JourneyPosition {
+  const screens = journey.filter((s) => withQrStep || s.screen !== 'qr');
   const index = screens.findIndex((s) => s.screen === screen);
   if (index < 0) {
     throw new Error(`"${screen}" is not on the journey${withQrStep ? '' : ' without the QR step'}`);

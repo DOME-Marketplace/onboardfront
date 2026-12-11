@@ -11,6 +11,7 @@ import { LegalRepresentativeComponent } from './components/legal-representative/
 import { LearComponent } from './components/lear/lear.component';
 import { ContractualDocumentsComponent } from './components/contractual-documents/contractual-documents.component';
 import { FormalThankYouComponent } from './components/thank-you/formal-thank-you.component';
+import { AppointmentLetter } from './appointment-letter';
 
 export const FORMAL_STEP = {
   REVIEW: 0,
@@ -242,6 +243,43 @@ export class OnboardingProviderFormalComponent implements OnInit {
       });
   }
 
+  private registrant() {
+    const { firstName, lastName, email } = this.registrationContext.getContext();
+    return { firstName, lastName, email };
+  }
+
+  private legalRepValue() {
+    return this.legalRepIsRegistrant.value === true
+      ? { ...this.registrant(), nationality: '', idCardNumber: '' }
+      : this.legalRepGroup.value;
+  }
+
+  private learValue() {
+    return this.learIsRegistrant.value === true
+      ? { ...this.registrant(), nationality: '', professionalAddress: '', idCardNumber: '', mobilePhone: '' }
+      : this.learGroup.value;
+  }
+
+  readonly appointmentLetter = (): AppointmentLetter => {
+    const legalRep = this.legalRepValue();
+    const lear = this.learValue();
+    const company = this.reviewCompanyGroup.value;
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const address = [company.street, company.postalCode, company.city].every((v) => !!v?.trim());
+    return {
+      date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+      legalRep: { name: legalRep.firstName ?? '', surname: legalRep.lastName ?? '', idNumber: legalRep.idCardNumber ?? '', email: legalRep.email ?? '' },
+      company: {
+        legalName: company.legalName ?? '',
+        registeredAddress: address ? `${company.street}, ${company.postalCode} - ${company.city}, ${company.country ?? ''}` : '',
+        countryCode: company.country ?? '',
+        taxId: company.vatNumber ?? '',
+      },
+      accountAdmin: { name: lear.firstName ?? '', surname: lear.lastName ?? '', idNumber: lear.idCardNumber ?? '', postalAddress: lear.professionalAddress ?? '', email: lear.email ?? '' },
+    };
+  };
+
   onComplete(): void {
     if (this.isSubmitting) {
       return;
@@ -250,18 +288,8 @@ export class OnboardingProviderFormalComponent implements OnInit {
     this.submitError = '';
 
     const context = this.registrationContext.getContext();
-
-    const registrant = {
-      firstName: context.firstName,
-      lastName: context.lastName,
-      email: context.email,
-    };
-    const legalRep = this.legalRepIsRegistrant.value === true
-      ? { ...registrant, nationality: '', idCardNumber: '' }
-      : this.legalRepGroup.value;
-    const lear = this.learIsRegistrant.value === true
-      ? { ...registrant, nationality: '', professionalAddress: '', idCardNumber: '', mobilePhone: '' }
-      : this.learGroup.value;
+    const legalRep = this.legalRepValue();
+    const lear = this.learValue();
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

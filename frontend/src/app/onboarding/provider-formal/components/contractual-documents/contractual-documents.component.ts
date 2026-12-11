@@ -5,6 +5,7 @@ import { ProgressBarComponent } from '../../../components/progress-bar/progress-
 import { StepFooterComponent } from '../../../components/step-footer/step-footer.component';
 import { JourneyPosition } from '../../../journey-progress';
 import { ContractualDocumentsUploadService } from '../../../services/contractual-documents-upload.service';
+import { AppointmentLetter, buildAppointmentLetterPdf, isAppointmentLetterComplete } from '../../appointment-letter';
 
 export const UPLOAD_SUPPORTED = false;
 
@@ -19,6 +20,7 @@ export const UPLOAD_SUPPORTED = false;
 export class ContractualDocumentsComponent {
   @Input() formGroup!: FormGroup;
   @Input({ required: true }) progress!: JourneyPosition;
+  @Input({ required: true }) appointmentLetter!: () => AppointmentLetter;
   @Output() complete = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 
@@ -28,16 +30,24 @@ export class ContractualDocumentsComponent {
   readonly uploadSupported = UPLOAD_SUPPORTED;
   isDragging = false;
   uploadedFiles: File[] = [];
+  appointmentError = '';
 
   get hasEidas(): boolean | null {
     return this.formGroup.get('hasEidasCertificate')?.value;
   }
 
-  downloadLearAppointment(): void {
+  async downloadLearAppointment(): Promise<void> {
+    const letter = this.appointmentLetter();
+    this.appointmentError = isAppointmentLetterComplete(letter) ? '' : 'Some required details are missing. Go back and complete them to download the appointment.';
+    if (this.appointmentError) {
+      return;
+    }
+    const url = URL.createObjectURL(await buildAppointmentLetterPdf(letter));
     const a = document.createElement('a');
-    a.href = 'CSP Account administrator appointment Form v.March 2026.docx';
-    a.download = 'CSP Account administrator appointment Form v.March 2026.docx';
+    a.href = url;
+    a.download = 'account_admin_appointment_letter.pdf';
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url));
   }
 
   onDragOver(event: DragEvent): void {

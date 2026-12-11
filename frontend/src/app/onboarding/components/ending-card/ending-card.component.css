@@ -1,0 +1,41 @@
+app-ending-card .ps-scroller { -webkit-font-smoothing: antialiased; }
+app-ending-card .ps-col { width: 100%; max-width: 894px; margin: 0 auto; padding: 0 24px; }
+app-ending-card .ps-stage { flex: 1; display: flex; align-items: center; padding: 40px 0; }
+app-ending-card .ps-stage > * { width: 100%; }
+
+app-ending-card .ps-panel { position: relative; background: #fff; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(17, 24, 39, .05); padding: 32px; }
+
+app-ending-card .ps-item { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #111827; }
+app-ending-card .ps-status { margin-left: auto; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #2D58A7; }
+app-ending-card .ps-box { flex: none; width: 28px; height: 28px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; }
+app-ending-card .ps-box-done { background: #2D58A7; }
+app-ending-card .ps-box-done svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+app-ending-card .ps-box-open { background: #fff; border: 2px solid #2D58A7; }
+app-ending-card .ps-box-open svg { width: 16px; height: 16px; stroke: #2D58A7; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+app-ending-card .ps-panel h1 { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; color: #111827; margin: 36px 0 0; }
+@media (min-width: 768px) {
+  app-ending-card .ps-panel h1 { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 1024px) {
+  app-ending-card .ps-panel h1 { font-size: 30px; line-height: 40px; }
+}
+app-ending-card .ty-thanks { margin: 8px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #2D58A7; }
+app-ending-card .ps-body { margin: 0; font-size: 16px; line-height: 28px; color: #4C5A6B; }
+
+app-ending-card .ps-btn-primary { margin-top: 28px; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; padding: 12px 20px; border-radius: 6px; cursor: pointer; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #2D58A7; color: #fff; }
+app-ending-card .ps-btn-primary:hover { background: #1E4A8F; }
+app-ending-card .ps-btn-primary svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+app-ending-card .ps-btn-primary:focus-visible { outline: 2px solid #2D58A7; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  app-ending-card .ps-panel { padding: 20px; }
+  app-ending-card .ps-panel h1 { margin-top: 20px; }
+}
+
+@media (max-width: 640px) {
+  app-ending-card .ps-col { padding: 0 16px; }
+  app-ending-card .ps-stage { align-items: flex-start; padding: 24px 0 32px; }
+  app-ending-card .ps-btn-primary { width: 100%; height: 48px; }
+}

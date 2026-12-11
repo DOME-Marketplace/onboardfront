@@ -8,29 +8,25 @@
 @switch (currentStep) {
   @case (0) {
     <app-landing
-      [isCompanyControl]="isCompanyControl"
-      (next)="goNext()">
+      (next)="acceptAndContinue()">
     </app-landing>
-  }
-  @case (1) {
-    <app-terms
-      [acceptTermsControl]="acceptTermsControl"
-      (next)="goNext()"
-      (back)="goBack()">
-    </app-terms>
   }
   @case (2) {
     <app-representative
+      variant="v2"
       [formGroup]="representativeGroup"
+      [progress]="progress('contact')"
       [isLoading]="isValidatingEmail"
       [errorMessage]="emailError"
       (next)="validateEmailAndNext()"
-      (back)="goBack()">
+      (back)="backToStart()">
     </app-representative>
   }
   @case (4) {
     <app-company-info
+      variant="v2"
       [formGroup]="companyGroup"
+      [progress]="progress('company')"
       [countries]="worldCountries"
       [isLoading]="isRegistering"
       [errorMessage]="registerError"
@@ -39,7 +35,15 @@
     </app-company-info>
   }
   @case (5) {
-    <app-success></app-success>
+    <app-provider-qr
+      [credentialOfferPage]="credentialOfferPage"
+      [progress]="progress('qr')"
+      (next)="continueFromQr()"
+      (back)="backFromQr()">
+    </app-provider-qr>
+  }
+  @case (6) {
+    <app-success [walletReady]="walletReady"></app-success>
   }
 }
 </div>

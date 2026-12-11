@@ -1,5 +1,6 @@
-<div class="max-w-[846px] mx-auto px-6 pb-24 overflow-y-auto h-full">
+<div class="max-w-[894px] mx-auto px-6 pb-32 overflow-y-auto h-full">
   <app-progress-bar
+    variant="v2"
     [currentStep]="1"
     [totalSteps]="3"
     stepTitle="Terms and Conditions">
@@ -32,7 +33,7 @@
         type="checkbox"
         [formControl]="acceptTermsControl"
         class="w-5 h-5 text-primary-100 border-gray-300 rounded focus:ring-0 focus:outline-none cursor-pointer" />
-      <span class="text-sm text-gray-700">
+      <span class="text-base leading-7 text-gray-700">
         I have read and accept the DOME Terms and Conditions and the Dome Marketplace Privacy Policy
       </span>
     </label>
@@ -40,6 +41,7 @@
 </div>
 
 <app-step-footer
+  variant="v2"
   [showBack]="true"
   nextLabel="Continue"
   [nextDisabled]="!acceptTermsControl.valid"

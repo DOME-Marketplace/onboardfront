@@ -1,0 +1,19 @@
+<div class="ps-scroller h-full overflow-y-auto">
+<div class="ps-col min-h-full flex flex-col">
+  <div class="ps-stage">
+    <section class="ps-panel" aria-labelledby="ty-title">
+      <p class="ps-item">@if (done) {<span class="ps-box ps-box-done" role="img" aria-label="Done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>} @else {<span class="ps-box ps-box-open" role="img" aria-label="Not done yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>}{{ item }}<span class="ps-status">{{ status }}</span></p>
+      <h1 id="ty-title">{{ heading }}</h1>
+      @if (thanks) {
+        <p class="ty-thanks">{{ thanks }}</p>
+      }
+      <ng-content></ng-content>
+
+      <button type="button" class="ps-btn-primary" (click)="action.emit()">
+        {{ actionLabel }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+  </div>
+</div>
+</div>
