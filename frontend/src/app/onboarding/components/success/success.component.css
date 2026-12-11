@@ -3,14 +3,9 @@
   height: 100%;
 }
 
-.dome-icon {
-  background-color: #2D58A7;
-  -webkit-mask-image: url('/assets/logos/DOME_Icon_full.png');
-  mask-image: url('/assets/logos/DOME_Icon_full.png');
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
+app-success .ps-body.ty-body { margin-top: 20px; max-width: 640px; }
+app-success .ps-stage { flex-direction: column; justify-content: center; }
+app-success .ps-stage::before { content: ''; flex: none; align-self: flex-start; width: 4rem; height: 4rem; margin-bottom: 1.5rem; background-color: #2D58A7; -webkit-mask: url('/assets/logos/DOME_Icon_full.png') center / contain no-repeat; mask: url('/assets/logos/DOME_Icon_full.png') center / contain no-repeat; }
+@media (max-width: 640px) {
+  app-success .ps-stage { justify-content: flex-start; }
 }

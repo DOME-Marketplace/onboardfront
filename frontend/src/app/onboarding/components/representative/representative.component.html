@@ -1,5 +1,6 @@
-<div class="max-w-[846px] mx-auto px-6 pb-24 overflow-y-auto h-full">
+<div class="max-w-[846px] provider:max-w-[894px] mx-auto px-6 pb-24 provider:pb-32 overflow-y-auto h-full">
   <app-progress-bar
+    [variant]="variant"
     [currentStep]="progress?.step ?? 2"
     [totalSteps]="progress?.total ?? 3"
     [stepTitle]="progress?.label ?? heading">
@@ -64,7 +65,7 @@
         type="checkbox"
         formControlName="isAuthorised"
         class="w-5 h-5 text-primary-100 border-gray-300 rounded focus:ring-0 focus:outline-none cursor-pointer" />
-      <span class="text-sm text-gray-700">
+      <span class="text-sm text-gray-700 provider:text-base provider:leading-7 provider:text-[#4C5A6B]">
         {{ confirmText }}
       </span>
     </label>
@@ -72,6 +73,7 @@
 </div>
 
 <app-step-footer
+  [variant]="variant"
   [showBack]="true"
   [nextLabel]="isLoading ? 'Validating...' : 'Continue'"
   [nextDisabled]="formGroup.invalid || isLoading"

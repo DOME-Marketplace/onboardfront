@@ -1,6 +1,7 @@
 <div class="ps-scroller h-full overflow-y-auto">
 <div class="ps-col ps-has-footer min-h-full flex flex-col">
   <app-progress-bar
+    variant="v2"
     [currentStep]="progress.step"
     [totalSteps]="progress.total"
     [stepTitle]="progress.label"
@@ -16,7 +17,7 @@
         <svg class="ps-tip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </section>
       <section class="ps-half ps-next" aria-label="Next step">
-        <p class="ps-item"><span class="ps-box ps-box-open" role="img" aria-label="Not done yet"></span>Company Verified<span class="ps-status">Next step</span></p>
+        <p class="ps-item"><span class="ps-box ps-box-open" role="img" aria-label="Not done yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Company Verified<span class="ps-status">Next step</span></p>
         <h2>Company Verification</h2>
         <p class="ps-body">In order to be fully onboarded as a provider and be able to list your services on DOME, your company still needs to be verified.</p>
         <p class="ps-body ps-body-more">A few more steps in order to be able to sell on DOME Marketplace.</p>

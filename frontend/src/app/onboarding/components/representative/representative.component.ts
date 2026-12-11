@@ -21,6 +21,7 @@ export class RepresentativeComponent {
   @Input() isLoading = false;
   @Input() errorMessage = '';
   @Input() progress: JourneyPosition | null = null;
+  @Input() variant: 'default' | 'v2' = 'default';
   @Output() next = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 

@@ -4,12 +4,19 @@ import { latinOnly } from './validators/latin-only.validator';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { LandingComponent } from './components/landing/landing.component';
-import { TermsComponent } from './components/terms/terms.component';
 import { RepresentativeComponent } from './components/representative/representative.component';
 import { CompanyInfoComponent, WORLD_COUNTRIES } from './components/company-info/company-info.component';
 import { EmailVerificationComponent } from './components/email-verification/email-verification.component';
 import { ROLES } from './constants';
 import { SuccessComponent } from './components/success/success.component';
+import { ProviderQrComponent, isCredentialOfferPage } from './provider/components/qr/provider-qr.component';
+import { CUSTOMER_JOURNEY, JourneyPosition, JourneyScreen, journeyPosition } from './journey-progress';
+
+const START_STEP = 0;
+const CONTACT_STEP = 2;
+const COMPANY_STEP = 4;
+const QR_STEP = 5;
+const SUCCESS_STEP = 6;
 
 @Component({
   selector: 'app-onboarding',
@@ -17,10 +24,10 @@ import { SuccessComponent } from './components/success/success.component';
   imports: [
     ReactiveFormsModule,
     LandingComponent,
-    TermsComponent,
     RepresentativeComponent,
     CompanyInfoComponent,
     EmailVerificationComponent,
+    ProviderQrComponent,
     SuccessComponent
   ],
   templateUrl: './onboarding.component.html',
@@ -43,6 +50,8 @@ export class OnboardingComponent {
   isRegistering = false;
   registerError = '';
   verifiedCode = '';
+  credentialOfferPage = '';
+  private registeredRequest = '';
 
   onboardingForm = new FormGroup({
     isCompany: new FormControl(false, [Validators.requiredTrue]),
@@ -79,12 +88,14 @@ export class OnboardingComponent {
     return this.onboardingForm.get('company') as FormGroup;
   }
 
-  goNext(): void {
-    this.currentStep++;
+  acceptAndContinue(): void {
+    this.isCompanyControl.setValue(true);
+    this.acceptTermsControl.setValue(true);
+    this.currentStep = CONTACT_STEP;
   }
 
-  goBack(): void {
-    this.currentStep--;
+  backToStart(): void {
+    this.currentStep = START_STEP;
   }
 
   goBackToRepresentative(): void {
@@ -94,6 +105,23 @@ export class OnboardingComponent {
     this.registerError = '';
     this.showCompanyRegisteredModal = false;
     this.showAlreadyRegisteredModal = false;
+  }
+
+  progress(screen: JourneyScreen): JourneyPosition {
+    const registered = this.currentStep >= QR_STEP;
+    return journeyPosition(screen, !registered || isCredentialOfferPage(this.credentialOfferPage), CUSTOMER_JOURNEY);
+  }
+
+  get walletReady(): boolean {
+    return isCredentialOfferPage(this.credentialOfferPage);
+  }
+
+  continueFromQr(): void {
+    this.currentStep = SUCCESS_STEP;
+  }
+
+  backFromQr(): void {
+    this.currentStep = COMPANY_STEP;
   }
 
   validateEmailAndNext(): void {
@@ -224,6 +252,13 @@ export class OnboardingComponent {
       role: ROLES.BUYER,
     };
 
+    const request = JSON.stringify(body);
+    if (request === this.registeredRequest) {
+      this.isRegistering = false;
+      this.currentStep = isCredentialOfferPage(this.credentialOfferPage) ? QR_STEP : SUCCESS_STEP;
+      return;
+    }
+
     this.http.post<any>('/api/register', body, { headers })
       .pipe(finalize(() => {
         this.isRegistering = false;
@@ -233,24 +268,20 @@ export class OnboardingComponent {
         next: (res: any) => {
           this.isRegistering = false;
           if (res && res.success === true) {
-            // Check if the URL field exists in the response
-            console.log(res)
-            const targetUrl = res.data; // adjust property name to match your Go API
-            if (targetUrl) {
-              console.log("targetURL: ", targetUrl)
-              // Redirect the browser to the URL
-              window.location.href = targetUrl;
-              return;
-            }
-            // Fallback: stay on the onboarding wizard and move to step 5
-            this.currentStep = 5;
+            this.credentialOfferPage = typeof res.data === 'string' ? res.data : '';
+            this.registeredRequest = request;
+            this.currentStep = isCredentialOfferPage(this.credentialOfferPage) ? QR_STEP : SUCCESS_STEP;
           } else {
+            this.registeredRequest = '';
             this.registerError = res?.message || 'Registration failed. Please try again.';
           }
           this.cdr.detectChanges();
         },
         error: (err: any) => {
           this.isRegistering = false;
+          if (err?.status !== 400 && err?.status !== 409) {
+            this.registeredRequest = '';
+          }
           const message: string = err.error?.message || '';
           if (message.toLowerCase().includes('email already registered')) {
             this.showAlreadyRegisteredModal = true;

@@ -1,11 +1,4 @@
-<div class="ps-scroller h-full overflow-y-auto">
-<div class="ps-col min-h-full flex flex-col">
-  <div class="ps-stage">
-    <section class="ps-panel" aria-labelledby="ty-title">
-      <p class="ps-item"><span class="ps-box ps-box-open" role="img" aria-label="Not done yet"></span>Company Verified<span class="ps-status">Pending</span></p>
-      <h1 id="ty-title">Company Verification Pending</h1>
-      <p class="ty-thanks">Thank you for completing the process</p>
-
+<app-ending-card item="Company Verified" status="Pending" heading="Company Verification Pending" thanks="Thank you for completing the process" actionLabel="Login" (action)="logIntoDome()">
       <div class="ty-steps">
         <h2 class="ty-label">Next steps:</h2>
         <ol>
@@ -14,12 +7,4 @@
           <li><span class="ty-num" aria-hidden="true">3</span><h3 class="ty-label">Welcome to DOME Marketplace!</h3><p class="ps-body">Once your documentation is approved, your provider onboarding is complete.</p></li>
         </ol>
       </div>
-
-      <button type="button" class="ps-btn-primary" (click)="logIntoDome()">
-        Login
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </section>
-  </div>
-</div>
-</div>
+</app-ending-card>
