@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { EndingCardComponent } from '../ending-card/ending-card.component';
 
 @Component({
@@ -10,8 +10,6 @@ import { EndingCardComponent } from '../ending-card/ending-card.component';
   encapsulation: ViewEncapsulation.None
 })
 export class SuccessComponent {
-  @Input() walletReady = false;
-
   goHome(): void {
     window.location.href = 'https://dome-marketplace-sbx.org/';
   }

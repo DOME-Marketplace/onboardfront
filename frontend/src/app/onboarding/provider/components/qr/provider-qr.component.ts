@@ -5,7 +5,7 @@ import { CredentialOfferQr, buildCredentialOfferQr, readCredentialOfferFromQrPag
 import { ProgressBarComponent } from '../../../components/progress-bar/progress-bar.component';
 import { JourneyPosition } from '../../../journey-progress';
 
-export const WALLET_SETUP_GUIDE_URL = '';
+export const WALLET_SETUP_GUIDE_URL = 'https://knowledgebase.dome-marketplace.eu/books/obtaining-the-verifiable-credentials-during-onboarding';
 
 export function isCredentialOfferPage(value: unknown): value is string {
   return typeof value === 'string' && value.startsWith('/qr?');
